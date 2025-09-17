@@ -1,0 +1,24 @@
+<div id="results"></div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+    const pollId = 1;
+    const socket = io("http://localhost:8000");
+
+    // Join poll room
+    socket.emit("joinPoll", pollId);
+
+    // Listen for live vote updates
+    socket.on("voteUpdated", (data) => {
+        const html = data.results.map(r => `${r.text}: ${r.votes}`).join("<br>");
+        document.getElementById("results").innerHTML = html;
+    });
+
+    async function vote(optionId) {
+        await fetch("http://localhost:8000/api/v1/voting", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pollId, pollOptionId: optionId })
+        });
+    }
+</script>
