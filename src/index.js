@@ -12,7 +12,7 @@ const httpServer = createServer(app);
 // Setup Socket.IO
 const io = new Server(httpServer, {
     cors: {
-        origin: process.env.CORS, // frontend URL
+        origin: process.env.CORS,
         methods: ["GET", "POST"],
         credentials: true,
     },
@@ -22,7 +22,7 @@ app.set("io", io);
 
 // Socket.IO connection
 io.on("connection", (socket) => {
-    console.log("🔗 Client connected:", socket.id);
+    console.log("Client connected:", socket.id);
 
     // Join poll room
     socket.on("joinPoll", (pollId) => {
@@ -37,18 +37,17 @@ io.on("connection", (socket) => {
     });
 
     socket.on("disconnect", () => {
-        console.log("❌ Client disconnected:", socket.id);
+        console.log("Client disconnected:", socket.id);
     });
 });
 
-// Start server
-const PORT = process.env.PORT || 8000;
-httpServer.listen(PORT, async () => {
+
+httpServer.listen(process.env.PORT || 8000, async () => {
     try {
         await connectDB();
-        console.log(`🚀 Server running on ${PORT}`);
+        console.log(`Server running on ${PORT}`);
     } catch (error) {
         await disconnectDB();
-        console.error("❌ Server disconnected due to DB error:", error);
+        console.error("Server disconnected due to DB error:", error);
     }
 });
